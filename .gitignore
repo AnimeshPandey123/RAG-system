@@ -32,12 +32,14 @@ ENV/
 # IDE
 .vscode/
 .idea/
+.cursor/
 *.swp
 *.swo
 *~
 
 # ChromaDB
 chroma_db/
+chroma_db_*/
 *.db
 *.sqlite
 
