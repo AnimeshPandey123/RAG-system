@@ -1,0 +1,65 @@
+{
+    "dataset_info": {
+        "name": "Executable Decomposition RAG Evaluation - MINI TEST",
+        "version": "1.0",
+        "papers": [
+            {
+                "paper_id": "lewis2020",
+                "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+            },
+            {
+                "paper_id": "tan2023",
+                "title": "Reimagining Retrieval Augmented Language Models for Answering Queries"
+            }
+        ],
+        "total_questions": 4
+    },
+    "questions": [
+        {
+            "question_id": "L1",
+            "paper_id": "lewis2020",
+            "question": "What limitation of parametric language models motivates the use of retrieval augmentation?",
+            "type": "factual",
+            "requires_sequential_reasoning": false,
+            "gold_answer": "The authors argue that parametric language models store factual knowledge implicitly in their parameters, making it difficult to precisely access, manipulate, update, or verify this knowledge. As a result, their performance degrades on knowledge-intensive tasks that require accurate factual recall [Page 1, Introduction].",
+            "gold_citations": [
+                "[Page 1, Introduction]"
+            ]
+        },
+        {
+            "question_id": "L4",
+            "paper_id": "lewis2020",
+            "question": "Why do the authors argue that retrieval-augmented models are better suited than parametric-only models for knowledge-intensive tasks?",
+            "type": "argumentative",
+            "requires_sequential_reasoning": true,
+            "gold_answer": "The authors argue that retrieval-augmented models are better suited because they can explicitly access external knowledge sources at inference time, allowing them to retrieve precise and up-to-date information rather than relying on knowledge implicitly stored in model parameters. This improves factual accuracy, interpretability through provenance, and enables easier knowledge updates without retraining the entire model [Page 1, Introduction; Page 2, Motivation].",
+            "gold_citations": [
+                "[Page 1, Introduction]",
+                "[Page 2, Motivation]"
+            ]
+        },
+        {
+            "question_id": "T1",
+            "paper_id": "tan2023",
+            "question": "What does the paper mean by semi-parametric language models?",
+            "type": "factual",
+            "requires_sequential_reasoning": false,
+            "gold_answer": "Semi-parametric language models combine parametric model knowledge with explicit access to external data sources, allowing predictions to be informed by both learned parameters and retrieved information [Page 1, Abstract].",
+            "gold_citations": [
+                "[Page 1, Abstract]"
+            ]
+        },
+        {
+            "question_id": "T4",
+            "paper_id": "tan2023",
+            "question": "Why do the authors argue that standard retrieval-augmented language models are insufficient for complex query answering?",
+            "type": "argumentative",
+            "requires_sequential_reasoning": true,
+            "gold_answer": "The authors argue that standard retrieval-augmented models lack explicit planning, structured representations, and provenance tracking, which limits their ability to handle complex queries involving aggregation, multi-step reasoning, or multiple data modalities. Without these components, retrieval alone cannot guarantee accurate or explainable answers [Page 1, Introduction; Page 3, Model].",
+            "gold_citations": [
+                "[Page 1, Introduction]",
+                "[Page 3, Model]"
+            ]
+        }
+    ]
+}

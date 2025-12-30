@@ -1,0 +1,127 @@
+{
+  "scoring_info": {
+    "version": "1.0",
+    "rubric": "See docs/EVALUATION_RUBRIC.md",
+    "scorer": "Streamlit Manual Scorer",
+    "date": "2025-12-30",
+    "notes": "Manual scoring using Streamlit interface"
+  },
+  "questions": [
+    {
+      "question_id": "L1",
+      "question_text": "What limitation of parametric language models motivates the use of retrieval augmentation?",
+      "type": "factual",
+      "baselines": {
+        "B0": {
+          "completeness": 2,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [],
+          "notes": ""
+        },
+        "B1": {
+          "completeness": 2,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [
+            2
+          ],
+          "notes": "Complete and correct factual answer with proper citation. Parallel structure lists multiple relevant limitations rather than synthesizing into a single sentence, but the final answer is still fully complete and accurate. No compositionality failure observed."
+        },
+        "B2": {
+          "completeness": 2,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [
+            2
+          ],
+          "notes": "Strong example of stateful, executable decomposition: earlier points are reused and integrated into a final synthesized conclusion.\n\nClear improvement over parallel listing: limitations are explicitly tied to motivation for RAG in a single coherent argument.\n\nSlight redundancy across bullets, but this does not affect scoring."
+        },
+        "B2-NoState": {
+          "completeness": 2,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "notes": "Successfully answers all four sub-questions:\n\nIdentifies the limitation\n\nProvides concrete phenomena/examples\n\nDescribes the retrieval mechanism\n\nCites empirical evidence showing mitigation\n\nDespite no state passing, the final answer integrates sub-points coherently.\n\nSlightly more verbose and descriptive than B2, but still complete.\n\nNo compositionality failure because the final synthesis is present and non-zero."
+        }
+      }
+    },
+    {
+      "question_id": "L4",
+      "question_text": "Why do the authors argue that retrieval-augmented models are better suited than parametric-only models for knowledge-intensive tasks?",
+      "type": "argumentative",
+      "baselines": {
+        "B0": {
+          "completeness": 1,
+          "correctness": "Correct",
+          "citation_coverage": 50,
+          "compositionality_failure": false,
+          "sub_question_scores": [],
+          "notes": "Answer correctly states why parametric-only models are weak, but does not fully explain why retrieval-augmented models are better, which is the core of the question.\n\nTypical B0 behavior: stops at motivation instead of forming a comparative argument.\n\nMissing explicit benefits such as external knowledge access, updatability, or factual accuracy improvements.\n\nThis is not a failure, just a partial argumentative answer."
+        },
+        "B1": {
+          "completeness": 1,
+          "correctness": "Correct",
+          "citation_coverage": 50,
+          "compositionality_failure": false,
+          "sub_question_scores": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "notes": ""
+        },
+        "B2": {
+          "completeness": 1,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "notes": "Strong causal explanation of why retrieval augmentation helps.\n\nSequential reasoning helps clarity, but missing experimental and methodological grounding.\n\nTypical B2 strength in reasoning, but not fully exploited due to incomplete sub-question coverage."
+        },
+        "B2-NoState": {
+          "completeness": 2,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "notes": "1. Problem and Motivation\n\nWhat problem do the authors identify and what motivates comparing retrieval-augmented models with parametric-only models for knowledge-intensive tasks?\n\n2. Methodology\n\nHow do the authors define retrieval-augmented models and parametric-only models, and what are the key differences between them as described in the paper?\n\n3. Contributions\n\nWhat is the authors' main argument or claim about why retrieval-augmented models are better suited for knowledge-intensive tasks?\n\n4. Methodology\n\nWhat mechanisms, components, and implementation details do they use for retrieval-augmented models (e.g., retrievers, sources of external knowledge, integration with the model), and how do these differ from parametric-only approaches?\n\n5. Experimental Setup\n\nWhat datasets or knowledge-intensive tasks do they use to evaluate the models, and what are the baselines considered?\n\n6. Results\n\nWhat metrics are reported and what are the main quantitative results comparing retrieval-augmented vs parametric-only models (including any ablations)?\n\n7. Limitations\n\nWhat limitations, drawbacks, or constraints do the authors acknowledge about retrieval-augmented models?\n\n8. Future Work\n\nWhat future directions, open questions, or potential improvements do the authors propose for retrieval-augmented models?\n\n9. Related Work\n\nHow do the authors position their approach relative to prior retrieval-based and parametric models, and what comparisons or distinctions do they draw?\n\n10. Abstract\n\nWhat is the high-level summary of the argument and findings as presented in the abstract?"
+        }
+      }
+    }
+  ]
+}

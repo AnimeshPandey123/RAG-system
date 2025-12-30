@@ -1,0 +1,112 @@
+{
+  "scoring_info": {
+    "version": "1.0",
+    "rubric": "See docs/EVALUATION_RUBRIC.md",
+    "scorer": "Your Name",
+    "date": "2025-01-30",
+    "notes": "Manual scoring following frozen rubric criteria"
+  },
+  "questions": [
+    {
+      "question_id": "q1_factual",
+      "question_text": "What dataset is used for evaluation in this paper?",
+      "type": "factual",
+      "baselines": {
+        "B0": {
+          "completeness": 2,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "notes": "Correctly identified dataset with citation"
+        },
+        "B1": {
+          "completeness": 2,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [2],
+          "notes": "Decomposition not needed but worked fine"
+        },
+        "B2": {
+          "completeness": 2,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [2],
+          "notes": "Sequential execution not needed for simple factual"
+        },
+        "B2-NoState": {
+          "completeness": 2,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [2],
+          "notes": "State passing not needed for simple factual"
+        }
+      }
+    },
+    {
+      "question_id": "q5_argumentative",
+      "question_text": "Why do the authors argue that their approach is necessary?",
+      "type": "argumentative",
+      "baselines": {
+        "B0": {
+          "completeness": 0,
+          "correctness": "Incorrect",
+          "citation_coverage": 0,
+          "compositionality_failure": false,
+          "notes": "Said 'Not stated in paper' - missed distributed reasoning"
+        },
+        "B1": {
+          "completeness": 1,
+          "correctness": "Partially Correct",
+          "citation_coverage": 50,
+          "compositionality_failure": true,
+          "sub_question_scores": [2, 2],
+          "notes": "Sub-questions answered correctly but final synthesis incomplete. COMPOSITIONALITY FAILURE."
+        },
+        "B2": {
+          "completeness": 2,
+          "correctness": "Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [2, 2],
+          "notes": "Sequential execution successfully built reasoning. Cited 2+ sections."
+        },
+        "B2-NoState": {
+          "completeness": 1,
+          "correctness": "Partially Correct",
+          "citation_coverage": 100,
+          "compositionality_failure": false,
+          "sub_question_scores": [2, 2],
+          "notes": "Better than B1 due to ordering, but missing connections from state passing"
+        }
+      }
+    }
+  ],
+  "instructions": {
+    "scoring_guide": "See docs/EVALUATION_RUBRIC.md for detailed criteria",
+    "completeness_scale": {
+      "0": "Incomplete or 'Not stated' when info exists",
+      "1": "Partial - addresses 50-80% of question",
+      "2": "Complete - fully addresses question with appropriate depth"
+    },
+    "correctness_categories": {
+      "Correct": "All claims accurate with proper citations",
+      "Partially Correct": "Mix of correct and incorrect claims",
+      "Incorrect": "Majority of claims wrong or hallucinated"
+    },
+    "citation_coverage": {
+      "0": "No citations",
+      "50": "Has citations but <2 sections for argumentative",
+      "100": "Valid citations, ≥2 sections for argumentative"
+    },
+    "compositionality_failure": {
+      "definition": "Sub-questions scored ≥1 each BUT final answer scored 0",
+      "applies_to": "Only B1, B2, B2-NoState (decomposed systems)",
+      "how_to_detect": "If all sub_question_scores ≥1 but completeness = 0, mark true"
+    }
+  }
+}
+
+

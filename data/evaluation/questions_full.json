@@ -1,0 +1,159 @@
+{
+  "dataset_info": {
+    "name": "Executable Decomposition RAG Evaluation",
+    "version": "1.0",
+    "papers": [
+      {
+        "paper_id": "lewis2020",
+        "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+      },
+      {
+        "paper_id": "tan2023",
+        "title": "Reimagining Retrieval Augmented Language Models for Answering Queries"
+      }
+    ],
+    "total_questions": 12
+  },
+  "questions": [
+    {
+      "question_id": "L1",
+      "paper_id": "lewis2020",
+      "question": "What limitation of parametric language models motivates the use of retrieval augmentation?",
+      "type": "factual",
+      "requires_sequential_reasoning": false,
+      "gold_answer": "The authors argue that parametric language models store factual knowledge implicitly in their parameters, making it difficult to precisely access, manipulate, update, or verify this knowledge. As a result, their performance degrades on knowledge-intensive tasks that require accurate factual recall [Page 1, Introduction].",
+      "gold_citations": [
+        "[Page 1, Introduction]"
+      ]
+    },
+    {
+      "question_id": "L2",
+      "paper_id": "lewis2020",
+      "question": "What are the two RAG variants proposed by the authors?",
+      "type": "factual",
+      "requires_sequential_reasoning": false,
+      "gold_answer": "The authors propose two variants: RAG-Sequence, which conditions generation on a single retrieved document for the entire output sequence, and RAG-Token, which allows different retrieved documents to be used at each generation step [Page 3, Model Description].",
+      "gold_citations": [
+        "[Page 3, Model Description]"
+      ]
+    },
+    {
+      "question_id": "L3",
+      "paper_id": "lewis2020",
+      "question": "What are the main contributions of the RAG framework?",
+      "type": "structured",
+      "requires_sequential_reasoning": false,
+      "gold_answer": "The main contributions include introducing a general-purpose retrieval-augmented generation framework that combines parametric and non-parametric memory, proposing two RAG formulations (RAG-Sequence and RAG-Token), and demonstrating state-of-the-art performance on multiple knowledge-intensive NLP tasks [Page 2, Introduction; Page 4, Experiments].",
+      "gold_citations": [
+        "[Page 2, Introduction]",
+        "[Page 4, Experiments]"
+      ]
+    },
+    {
+      "question_id": "L4",
+      "paper_id": "lewis2020",
+      "question": "Why do the authors argue that retrieval-augmented models are better suited than parametric-only models for knowledge-intensive tasks?",
+      "type": "argumentative",
+      "requires_sequential_reasoning": true,
+      "gold_answer": "The authors argue that retrieval-augmented models are better suited because they can explicitly access external knowledge sources at inference time, allowing them to retrieve precise and up-to-date information rather than relying on knowledge implicitly stored in model parameters. This improves factual accuracy, interpretability through provenance, and enables easier knowledge updates without retraining the entire model [Page 1, Introduction; Page 2, Motivation].",
+      "gold_citations": [
+        "[Page 1, Introduction]",
+        "[Page 2, Motivation]"
+      ]
+    },
+    {
+      "question_id": "L5",
+      "paper_id": "lewis2020",
+      "question": "What limitations of parametric-only models remain unresolved according to the authors?",
+      "type": "argumentative",
+      "requires_sequential_reasoning": true,
+      "gold_answer": "The authors highlight that parametric-only models struggle with updating world knowledge, providing provenance for their predictions, and precisely manipulating factual information. These limitations make them less suitable for tasks requiring explainability and continual knowledge updates [Page 1, Introduction; Page 8, Discussion].",
+      "gold_citations": [
+        "[Page 1, Introduction]",
+        "[Page 8, Discussion]"
+      ]
+    },
+    {
+      "question_id": "T1",
+      "paper_id": "tan2023",
+      "question": "What does the paper mean by semi-parametric language models?",
+      "type": "factual",
+      "requires_sequential_reasoning": false,
+      "gold_answer": "Semi-parametric language models combine parametric model knowledge with explicit access to external data sources, allowing predictions to be informed by both learned parameters and retrieved information [Page 1, Abstract].",
+      "gold_citations": [
+        "[Page 1, Abstract]"
+      ]
+    },
+    {
+      "question_id": "T2",
+      "paper_id": "tan2023",
+      "question": "What three components do the authors propose to enhance retrieval-augmented language models?",
+      "type": "factual",
+      "requires_sequential_reasoning": false,
+      "gold_answer": "The authors propose enhancing retrieval-augmented models with structured views, a query analyzer and planner, and provenance-aware answer generation [Page 2, Overview].",
+      "gold_citations": [
+        "[Page 2, Overview]"
+      ]
+    },
+    {
+      "question_id": "T3",
+      "paper_id": "tan2023",
+      "question": "What role do views play in the POSTTEXT architecture?",
+      "type": "structured",
+      "requires_sequential_reasoning": false,
+      "gold_answer": "Views act as structured representations derived from external data sources that surface useful associations and enable efficient query answering, particularly for aggregation and counting queries [Page 2, Model Overview; Page 4, Architecture].",
+      "gold_citations": [
+        "[Page 2, Model Overview]",
+        "[Page 4, Architecture]"
+      ]
+    },
+    {
+      "question_id": "T4",
+      "paper_id": "tan2023",
+      "question": "Why do the authors argue that standard retrieval-augmented language models are insufficient for complex query answering?",
+      "type": "argumentative",
+      "requires_sequential_reasoning": true,
+      "gold_answer": "The authors argue that standard retrieval-augmented models lack explicit planning, structured representations, and provenance tracking, which limits their ability to handle complex queries involving aggregation, multi-step reasoning, or multiple data modalities. Without these components, retrieval alone cannot guarantee accurate or explainable answers [Page 1, Introduction; Page 3, Model].",
+      "gold_citations": [
+        "[Page 1, Introduction]",
+        "[Page 3, Model]"
+      ]
+    },
+    {
+      "question_id": "T5",
+      "paper_id": "tan2023",
+      "question": "Why is query planning central to the POSTTEXT vision?",
+      "type": "argumentative",
+      "requires_sequential_reasoning": true,
+      "gold_answer": "Query planning is central because complex natural language queries can be decomposed into multiple sub-questions that require different retrieval strategies and execution paths. The planner enables the system to select efficient plans, compare alternatives, and coordinate retrieval, computation, and provenance generation [Page 3, Query Analyzer and Planner; Page 6, Discussion].",
+      "gold_citations": [
+        "[Page 3, Query Analyzer and Planner]",
+        "[Page 6, Discussion]"
+      ]
+    },
+    {
+      "question_id": "T6",
+      "paper_id": "tan2023",
+      "question": "What limitations do the authors acknowledge in their current POSTTEXT implementation?",
+      "type": "argumentative",
+      "requires_sequential_reasoning": true,
+      "gold_answer": "The authors acknowledge that POSTTEXT is a preliminary system with limited evaluation, relies on predefined views, and lacks automatic mechanisms for view construction, plan comparison, and quality measurement. They also note that the system has not yet been validated at scale [Page 8, Conclusion; Page 10, Limitations].",
+      "gold_citations": [
+        "[Page 8, Conclusion]",
+        "[Page 10, Limitations]"
+      ]
+    },
+    {
+      "question_id": "T7",
+      "paper_id": "tan2023",
+      "question": "How do structured views improve counting or aggregation queries compared to retrieval-only approaches?",
+      "type": "argumentative",
+      "requires_sequential_reasoning": true,
+      "gold_answer": "Structured views pre-compute and surface associations between entities and attributes, allowing aggregation operations such as counting to be executed directly over structured data rather than inferred from retrieved text. This reduces reliance on language model inference and improves efficiency and accuracy [Page 2, Examples; Page 8, Preliminary Findings].",
+      "gold_citations": [
+        "[Page 2, Examples]",
+        "[Page 8, Preliminary Findings]"
+      ]
+    }
+  ]
+}
