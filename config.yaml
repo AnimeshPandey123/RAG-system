@@ -1,0 +1,95 @@
+llm:
+  provider: openai
+  api_key: null
+  generation_model: gpt-5-nano-2025-08-07
+  decomposition_model: gpt-5-nano-2025-08-07
+  attribution_model: gpt-5-nano-2025-08-07
+  fallback_model: gpt-5-mini-2025-08-07
+  temperature: 0.7
+ollama:
+  base_url: http://localhost:11434
+embeddings:
+  provider: openai
+  model: text-embedding-3-small
+pdf_extraction:
+  min_text_length: 100
+  min_text_density: 0.5
+  extract_sections: true
+chunking:
+  method: tokenizer-backed
+  chunk_size: 512
+  chunk_overlap: 100
+  encoding_name: cl100k_base
+  max_characters: 2000
+  char_overlap: 200
+vector_store:
+  persist_directory: ./chroma_db
+  collection_name: academic_papers
+  embedding_model: text-embedding-3-small
+  auto_clear: true  # Automatically clear collection before processing new PDF (single-paper mode)
+retrieval:
+  top_k: 5
+  search_type: similarity
+  use_hybrid: false
+  dense_weight: 0.5
+  section_boosting: true
+reranking:
+  enabled: false
+  method: cross-encoder
+  model_name: cross-encoder/ms-marco-MiniLM-L-6-v2
+  use_cohere: false
+  cohere_api_key: null
+  rerank_top_n: 20
+  return_top_k: 5
+decomposition:
+  use_llm: true
+  use_fallback: true
+  dimensions:
+  - Contributions
+  - Problem and Motivation
+  - Methodology
+  - Experimental Setup
+  - Results
+  - Limitations
+  - Future Work
+  - Related Work
+  - Abstract
+  - General
+generation:
+  use_conflict_resolution: true
+  conflict_precedence:
+  - Results
+  - Experimental Results
+  - Methodology
+  - Methods
+  - Discussion
+  - Body
+  - Abstract
+  - Introduction
+  - Related Work
+  citation_format: '[Page X, Section Y]'
+evaluation:
+  dataset_path: ./data/evaluation
+  metrics:
+  - attribution_precision
+  - attribution_recall
+  - completeness
+  - hallucination_breakdown
+  - retrieval_quality
+  attribution_checker:
+    method: llm-based
+    llm_model: gpt-4
+    similarity_threshold: 0.7
+conflict_resolution:
+  enabled: true
+  precedence_hierarchy:
+    Results: 4
+    Experimental Results: 4
+    Methodology: 3
+    Methods: 3
+    Discussion: 3
+    Body: 2
+    Abstract: 1
+    Introduction: 1
+    Related Work: 0
+  conflict_detection_threshold: 0.5
