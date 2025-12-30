@@ -160,3 +160,4 @@ python index.py data/papers/paper.pdf "Test question" --mode baseline
 - For production, OpenAI is recommended for best quality
 - For privacy-sensitive data, Ollama is recommended
 
+

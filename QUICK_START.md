@@ -56,3 +56,4 @@ ollama pull nomic-embed-text  # For embeddings
 - ChromaDB: 1.4.0
 - All dependencies: Latest versions
 
+
