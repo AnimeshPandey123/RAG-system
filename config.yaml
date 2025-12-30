@@ -26,7 +26,7 @@ vector_store:
   persist_directory: ./chroma_db
   collection_name: academic_papers
   embedding_model: text-embedding-3-small
-  auto_clear: true  # Automatically clear collection before processing new PDF (single-paper mode)
+  auto_clear: true
 retrieval:
   top_k: 5
   search_type: similarity
