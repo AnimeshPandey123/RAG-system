@@ -85,3 +85,4 @@ def get_expected_evidence_type(dimension: AcademicDimension) -> str:
     evidence_types = DIMENSION_EVIDENCE_TYPES.get(dimension, ["any section"])
     return evidence_types[0]  # Return primary evidence type
 
+

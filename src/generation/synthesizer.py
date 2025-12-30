@@ -596,11 +596,34 @@ Answer:"""
         return structured
     
     def _combine_dimension_answers(self, dimension_answers: Dict) -> str:
-        """Combine dimension answers into final answer."""
+        """Synthesize dimension answers into a concise, well-organized final answer."""
+        # Collect all dimension answers
         parts = []
         for dimension, data in dimension_answers.items():
-            parts.append(f"## {dimension}")
-            parts.append(data["answer"])
-            parts.append("")
-        return "\n".join(parts)
+            parts.append(f"## {dimension}\n{data['answer']}\n")
+        
+        combined_raw = "\n".join(parts)
+        
+        # Synthesis step: Transform verbose dimension answers into concise, organized response
+        synthesis_prompt = f"""You are synthesizing multiple detailed answers about a research paper into ONE CONCISE answer.
+
+STRICT CONSTRAINTS:
+1. Maximum 300 words total
+2. Remove ALL redundancy - if same info appears in multiple dimensions, state it ONCE
+3. Combine related claims across dimensions naturally
+4. Keep ONLY the most important 5-7 claims with citations [Page X, Section Y]
+5. Use natural prose, NOT bullet lists for every detail
+6. If dimension has "Not stated in paper", skip it entirely
+7. Prioritize: Contributions > Methodology > Results > Others
+
+Raw answers by dimension:
+{combined_raw}
+
+Synthesize into a concise, well-organized answer with key citations:"""
+        
+        # Use invoke for latest LangChain API
+        response_obj = self.llm.invoke(synthesis_prompt)
+        synthesized = response_obj.content if hasattr(response_obj, 'content') else str(response_obj)
+        
+        return synthesized
 
