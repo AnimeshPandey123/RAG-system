@@ -7,7 +7,7 @@ Your Streamlit `demo.py` has been successfully converted to a modern React + Fas
 ✅ **Modern React Frontend** - Beautiful, responsive UI with Tailwind CSS
 ✅ **FastAPI Backend** - RESTful API with automatic documentation  
 ✅ **Docker Setup** - One-command deployment with docker-compose
-✅ **Full Feature Parity** - All B0 (Standard RAG) features working
+✅ **Full Feature Parity** - All RAG methods (B0, B1, B2, B2-NoState) working
 ✅ **Better UX** - Drag-and-drop uploads, expandable citations, smooth interactions
 ✅ **Complete Documentation** - Multiple guides for different needs
 
