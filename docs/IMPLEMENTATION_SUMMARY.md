@@ -36,7 +36,9 @@ backend/
 - Reuses existing RAG modules from `src/`
 - OpenAPI documentation (Swagger UI)
 - B0 (Standard RAG) implementation
-- Placeholder for B1, B2, B2-NoState (Phase 2)
+- B1 (Parallel Decomposition) implementation
+- B2 (Executable Decomposition with state) implementation
+- B2-NoState (Sequential without state) implementation
 
 **Endpoints:**
 - `GET /api/health` - Health check
@@ -116,9 +118,9 @@ frontend/src/
 | Chat History | ✅ | ✅ | ✅ Complete |
 | PDF Upload | ✅ | ✅ (Drag-drop) | ✅ Complete |
 | B0 (Standard RAG) | ✅ | ✅ | ✅ Complete |
-| B1 (Parallel) | ✅ | 🚧 Phase 2 | ⏳ Planned |
-| B2 (Executable) | ✅ | 🚧 Phase 2 | ⏳ Planned |
-| B2-NoState | ✅ | 🚧 Phase 2 | ⏳ Planned |
+| B1 (Parallel) | ✅ | ✅ Complete | ✅ Complete |
+| B2 (Executable) | ✅ | ✅ Complete | ✅ Complete |
+| B2-NoState | ✅ | ✅ Complete | ✅ Complete |
 | Citations | ✅ | ✅ (Expandable) | ✅ Complete |
 | Sub-questions | ✅ | ✅ (Expandable) | ✅ Complete |
 | Provider Selection | ✅ | 🚧 Phase 2 | ⏳ Planned |
@@ -141,12 +143,12 @@ All core functionality implemented:
 - [x] Docker Compose setup
 - [x] Documentation and guides
 
-### 🚧 Phase 2 (Planned)
+### ✅ Phase 2 (Complete)
 
 Additional RAG methods and features:
-- [ ] B1 - Parallel Decomposition
-- [ ] B2 - Executable Decomposition (with state)
-- [ ] B2-NoState - Sequential (no state)
+- [x] B1 - Parallel Decomposition
+- [x] B2 - Executable Decomposition (with state)
+- [x] B2-NoState - Sequential (no state)
 - [ ] Provider selection UI (OpenAI/Ollama)
 - [ ] Chat search and filtering
 - [ ] Export conversations
