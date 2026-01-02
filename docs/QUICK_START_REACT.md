@@ -114,7 +114,7 @@ npm run dev
 
 ## Next Steps
 
-- Try different RAG methods (B1, B2 coming in Phase 2)
+- Try different RAG methods (B0, B1, B2, B2-NoState all available)
 - Upload different PDFs
 - Compare results across methods
 - Export conversations (Phase 3)

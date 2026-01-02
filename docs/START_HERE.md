@@ -218,11 +218,11 @@ docker-compose up --build
 - Chat history persistence
 - Docker Compose setup
 
-### 🚧 Phase 2 (Planned)
-- B1, B2, B2-NoState methods
-- Provider selection (OpenAI/Ollama)
-- Chat search and filtering
-- Export conversations
+### ✅ Phase 2 (Complete)
+- ✅ B1, B2, B2-NoState methods
+- Provider selection (OpenAI/Ollama) - planned
+- Chat search and filtering - planned
+- Export conversations - planned
 
 ### 🔮 Phase 3 (Future)
 - Real-time streaming
