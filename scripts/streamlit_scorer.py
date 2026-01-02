@@ -79,16 +79,114 @@ def get_baseline_description(baseline: str) -> str:
     return descriptions.get(baseline, '')
 
 
+def format_answer_for_copy(baseline: str, answer_data: Dict) -> str:
+    """Format answer data into copyable text format."""
+    lines = []
+    
+    # Header
+    display_name = get_baseline_display_name(baseline).replace(f"{baseline}: ", "")
+    emoji_map = {
+        'B0': '📄',
+        'B1': '🔀',
+        'B2': '⚡',
+        'B2-NoState': '🔄'
+    }
+    emoji = emoji_map.get(baseline, '📝')
+    
+    description_map = {
+        'B0': 'Direct retrieval without decomposition',
+        'B1': 'Decomposes question into sub-questions, retrieves for each in parallel, then synthesizes',
+        'B2': 'Sequential execution where later sub-questions can see previous answers',
+        'B2-NoState': 'Executes sub-questions in order but without state passing'
+    }
+    
+    lines.append(f"{baseline}: {display_name}")
+    lines.append(f"{emoji} {display_name} - {description_map.get(baseline, '')}")
+    lines.append("")
+    
+    # Answer
+    answer = answer_data.get('answer', 'N/A')
+    lines.append(answer)
+    lines.append("")
+    
+    # Sub-questions with answers
+    if answer_data.get('sub_questions'):
+        lines.append(f" Sub-questions ({len(answer_data['sub_questions'])})")
+        lines.append("")
+        
+        # Create a mapping from dimension to answer using execution_trace or dimensions
+        answer_map = {}
+        
+        # Try execution_trace first (most reliable for B2, B2-NoState)
+        if answer_data.get('execution_trace'):
+            for step in answer_data['execution_trace']:
+                dimension = step.get('dimension', '')
+                sub_answer = step.get('answer', '')
+                if dimension and sub_answer:
+                    answer_map[dimension] = sub_answer
+        
+        # Try dimensions object (for B1)
+        elif answer_data.get('dimensions'):
+            for dimension, dim_data in answer_data['dimensions'].items():
+                sub_answer = dim_data.get('answer', '')
+                if sub_answer:
+                    answer_map[dimension] = sub_answer
+        
+        # Output sub-questions with their answers
+        for i, sq in enumerate(answer_data['sub_questions'], 1):
+            dimension = sq.get('dimension', 'N/A')
+            question = sq.get('sub_question', 'N/A')
+            
+            lines.append(f"{i}. {dimension}")
+            lines.append("")
+            lines.append(question)
+            lines.append("")
+            
+            # Add answer if available
+            if dimension in answer_map:
+                lines.append(f"Answer: {answer_map[dimension]}")
+                lines.append("")
+    
+    return '\n'.join(lines)
+
+
 def render_answer_card(baseline: str, answer_data: Dict, col):
     """Render a single baseline answer in a column."""
     with col:
-        st.markdown(f"### {get_baseline_display_name(baseline)}")
+        # Header with copy button
+        col1, col2 = st.columns([4, 1])
+        with col1:
+            st.markdown(f"### {get_baseline_display_name(baseline)}")
+        with col2:
+            # Copy button
+            copy_key = f"copy_{baseline}_{hash(str(answer_data.get('answer', '')))}"
+            if st.button("📋 Copy", key=copy_key, help="Copy answer in formatted style"):
+                formatted_text = format_answer_for_copy(baseline, answer_data)
+                st.session_state[f"show_copy_{baseline}"] = True
+                st.session_state[f"copy_text_{baseline}"] = formatted_text
+        
         st.caption(get_baseline_description(baseline))
         
         # Error indicator
         if answer_data.get('error'):
             st.error(f"❌ ERROR: {answer_data['error']}")
             return
+        
+        # Show copyable text if copy button was clicked
+        if st.session_state.get(f"show_copy_{baseline}", False):
+            st.markdown("**📋 Formatted for copying:**")
+            copy_text = st.session_state.get(f"copy_text_{baseline}", "")
+            st.text_area(
+                "Copy this text",
+                copy_text,
+                height=300,
+                key=f"copyable_{baseline}",
+                label_visibility="collapsed"
+            )
+            if st.button("✕ Hide", key=f"hide_copy_{baseline}"):
+                st.session_state[f"show_copy_{baseline}"] = False
+                st.rerun()
+            st.divider()
         
         # Answer
         st.markdown("**Answer:**")
