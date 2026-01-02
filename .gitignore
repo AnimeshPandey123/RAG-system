@@ -62,4 +62,7 @@ temp/
 # data/papers/*
 # data/evaluation/*.json
 
+# Chat history
+chat_history.json
+chat_history.db
 
