@@ -110,13 +110,13 @@ Frontend will be available at `http://localhost:3000`
 - ✅ Modern, responsive UI
 - ✅ Docker support
 
-### Phase 2 (Planned)
+### Phase 2 (Complete)
 
-- Advanced RAG methods (B1, B2, B2-NoState)
-- Sub-question decomposition display
-- Provider selection (OpenAI/Ollama)
-- Chat search and filtering
-- Export conversations
+- ✅ Advanced RAG methods (B1, B2, B2-NoState)
+- ✅ Sub-question decomposition display
+- Provider selection (OpenAI/Ollama) - planned
+- Chat search and filtering - planned
+- Export conversations - planned
 
 ### Phase 3 (Future)
 
